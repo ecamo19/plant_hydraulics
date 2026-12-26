@@ -671,11 +671,16 @@ def run_sureau(
                     veg_params
                 ))
 
+                # Stop if the soil water is missing
+                if not np.all(np.isfinite(soil.soil_water_stock)):
+                    raise ValueError(
+                        f"Soil water is missing: year {each_YEAR}, day {each_DAY}"
+                    )
+
                 # Check mortality
                 if state.PLC_leaf >= veg_params.threshold_mortality:
                     stop_dead = True
                     break
- 
 
             if stop_dead:
                 if opts.print_progress:
